@@ -80,6 +80,13 @@
 
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero-glow" aria-hidden="true"></div>
+  <div class="stage" id="stage">
+    <canvas id="recorder-canvas" role="img" aria-label="Interactive 3D vintage tape recorder. Drag to turn it, press its keys to play, pause, stop or skip between songs."></canvas>
+    <div class="stage-focus">
+      <img class="stage-fallback" src="./caarvaan.png" width="675" height="450" fetchpriority="high" alt="Saregama Caarvaan Player">
+      <p class="stage-hint" aria-hidden="true"><i class="fas fa-hand-pointer"></i> Drag to spin &middot; tap the keys</p>
+    </div>
+  </div>
   <div class="hero-inner">
     <div class="hero-copy">
       <p class="eyebrow"><i class="fas fa-record-vinyl" aria-hidden="true"></i> Old is gold &middot; Since 2020</p>
@@ -98,11 +105,6 @@
       </ul>
     </div>
 
-    <div class="stage" id="stage">
-      <canvas id="recorder-canvas" role="img" aria-label="Interactive 3D vintage tape recorder. Drag to turn it, press its keys to play, pause, stop or skip between songs."></canvas>
-      <img class="stage-fallback" src="./caarvaan.png" width="675" height="450" fetchpriority="high" alt="Saregama Caarvaan Player">
-      <p class="stage-hint" aria-hidden="true"><i class="fas fa-hand-pointer"></i> Drag to spin &middot; tap the keys</p>
-    </div>
   </div>
 
   <div class="deck" id="deck" role="region" aria-label="Music player">

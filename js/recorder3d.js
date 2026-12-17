@@ -683,22 +683,42 @@ export function createRecorderScene({ canvas, stage, deck, onReady }) {
   }
 
   // ----- Sizing -----
+  // Frame the radio inside the stage's focus box (set in CSS), so the canvas
+  // can fill the whole hero while the radio sits beside or above the text.
+  const focusEl = stage.querySelector('.stage-focus');
   function resize() {
     const w = stage.clientWidth;
     const h = stage.clientHeight;
     if (!w || !h) return;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    const half = THREE.MathUtils.degToRad(camera.fov / 2);
-    const fitH = 4.5 / 2 / Math.tan(half);
-    const fitW = 5.7 / 2 / (Math.tan(half) * camera.aspect);
+    let fx = w / 2;
+    let fy = h / 2;
+    let fw = w;
+    let fh = h;
+    if (focusEl) {
+      const s = stage.getBoundingClientRect();
+      const f = focusEl.getBoundingClientRect();
+      if (f.width > 40 && f.height > 40) {
+        fx = f.left - s.left + f.width / 2;
+        fy = f.top - s.top + f.height / 2;
+        fw = f.width;
+        fh = f.height;
+      }
+    }
+    const tanHalf = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+    const fitH = (4.5 / 2 / tanHalf) * (h / fh);
+    const fitW = (5.7 / 2 / (tanHalf * camera.aspect)) * (w / fw);
     const dist = Math.max(fitH, fitW);
     camera.position.set(0, dist * 0.16 + 0.4, dist);
     camera.lookAt(lookAt);
+    // shift the picture so the radio lands in the middle of the focus box
+    camera.setViewOffset(w, h, w / 2 - fx, h / 2 - fy, w, h);
     camera.updateProjectionMatrix();
   }
   const ro = new ResizeObserver(resize);
   ro.observe(stage);
+  if (focusEl) ro.observe(focusEl);
   resize();
 
   // ----- Interaction -----
