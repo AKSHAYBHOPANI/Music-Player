@@ -937,3 +937,144 @@ body.is-playing .deck-btn-main {
     scroll-behavior: auto !important;
   }
 }
+
+/* ==========================================================
+   Carvaan song lists and station pages (added for SEO)
+   ========================================================== */
+.seo-page,
+.carvaan-full-list {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 16px 18px 40px;
+}
+.crumbs {
+  font-size: 14px;
+  color: var(--ink-soft);
+  margin: 8px 0 4px;
+}
+.seo-lede {
+  font-size: 18px;
+  max-width: 760px;
+  margin: 0 auto 12px;
+  text-align: left;
+}
+.seo-note,
+.station-links,
+.letter-jump {
+  font-size: 15px;
+  color: var(--ink-soft);
+  max-width: 760px;
+  margin: 0 auto 12px;
+}
+.letter-jump a {
+  display: inline-block;
+  min-width: 28px;
+  padding: 2px 6px;
+  text-align: center;
+}
+.song-search {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--paper);
+  padding: 12px 0;
+  margin: 0 auto 8px;
+  max-width: 760px;
+}
+.song-search label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.song-search input {
+  width: 100%;
+  padding: 12px 14px;
+  font-size: 16px;
+  border: 2px solid var(--copper);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+}
+.song-count {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+.song-group {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1200px;
+}
+.song-group h2,
+.song-group h3 {
+  text-align: left;
+  margin: 24px 0 8px;
+}
+.song-table-wrap {
+  overflow-x: auto;
+}
+.song-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  background: rgba(255, 255, 255, 0.6);
+}
+.song-table caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+.song-table th,
+.song-table td {
+  text-align: left;
+  padding: 7px 10px;
+  border-bottom: 1px solid rgba(74, 47, 36, 0.15);
+  vertical-align: top;
+}
+.song-table th {
+  background: var(--cream);
+  font-weight: 600;
+}
+.song-table td:first-child {
+  font-weight: 500;
+}
+.station-grid {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+.station-grid a {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: var(--shadow);
+  color: var(--ink);
+}
+.station-grid a span {
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+.station-group h2,
+.related-stations h2 {
+  text-align: left;
+}
+.related-stations ul {
+  columns: 2 220px;
+}
+.carvaan-links {
+  max-width: 900px;
+  margin: 24px auto;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: var(--cream);
+  font-size: 15px;
+}
+.carvaan-links p {
+  margin: 6px 0;
+}
