@@ -50,6 +50,7 @@
 	</script>
 	<meta name="google-site-verification" content="N1Krbu_WkY9-Y8q1bI9RRGaJUJBkOrKUzwlT7Ufa7Ts" />
 	<script data-ad-client="ca-pub-8593167285005923" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body class="home">
 
@@ -83,7 +84,11 @@
   <div class="stage" id="stage">
     <canvas id="recorder-canvas" role="img" aria-label="Interactive 3D vintage tape recorder. Drag to turn it, press its keys to play, pause, stop or skip between songs."></canvas>
     <div class="stage-focus">
-      <img class="stage-fallback" src="./caarvaan.png" width="675" height="450" fetchpriority="high" alt="Saregama Caarvaan Player">
+      <div class="stage-loader" role="status">
+        <span class="loader-reel" aria-hidden="true"></span>
+        <span class="loader-text">Tuning the radio&hellip;</span>
+      </div>
+      <p class="stage-error">The 3D radio can&rsquo;t load on this device. Scroll down to play the songs.</p>
     </div>
   </div>
   <p class="stage-hint"><i class="fas fa-hand-pointer" aria-hidden="true"></i> Tap play on the radio &middot; drag to spin</p>

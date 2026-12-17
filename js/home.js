@@ -36,7 +36,10 @@ const canvas = document.getElementById('recorder-canvas');
 function loadRecorder() {
   import('./recorder3d.js')
     .then(({ webglAvailable, createRecorderScene }) => {
-      if (!webglAvailable()) return;
+      if (!webglAvailable()) {
+        stage.classList.add('is-failed');
+        return;
+      }
       createRecorderScene({
         canvas,
         stage,
@@ -44,7 +47,10 @@ function loadRecorder() {
         onReady: () => stage.classList.add('is-ready'),
       });
     })
-    .catch((err) => console.warn('3D recorder could not load; showing the image instead.', err));
+    .catch((err) => {
+      console.warn('3D recorder could not load.', err);
+      stage.classList.add('is-failed');
+    });
 }
 
 const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 200));
