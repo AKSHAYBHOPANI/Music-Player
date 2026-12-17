@@ -29,7 +29,8 @@ SRC = os.path.join(
     ROOT, 'Retro-Saregama-Carvaan-Songs-List',
     '9c36fa90-d2aa-11eb-a980-0cc47a792c0a_id_9c36fa90-d2aa-11eb-a980-0cc47a792c0a.html')
 STATIONS_DIR = 'Saregama-Carvaan-Stations'
-OG_IMAGE = SITE + '/caarvaan.png'
+OG_IMAGE = SITE + '/share-card.jpg'
+OG_IMAGE_ALT = 'A vintage 3D radio with the words 5000 old Hindi songs, play them free in your browser'
 SKIP_PAGES = {'google5bde59f7e5854d9c.html', 'dmca-validation.html'}
 LEGAL = {'about-us', 'contact', 'dmca', 'disclaimer', 'privacy-policy'}
 
@@ -477,7 +478,12 @@ def head_block(relpath, text, crumbs):
             f'<meta property="og:description" content="{esc(desc)}">',
             f'<meta property="og:url" content="{url}">',
             f'<meta property="og:image" content="{OG_IMAGE}">',
+            '<meta property="og:image:width" content="1200">',
+            '<meta property="og:image:height" content="630">',
+            f'<meta property="og:image:alt" content="{OG_IMAGE_ALT}">',
             '<meta name="twitter:card" content="summary_large_image">',
+            f'<meta name="twitter:image" content="{OG_IMAGE}">',
+            f'<meta name="twitter:image:alt" content="{OG_IMAGE_ALT}">',
         ]
     if crumbs:
         items = [{'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': u} for i, (n, u) in enumerate(crumbs)]
