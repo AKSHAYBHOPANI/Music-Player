@@ -421,7 +421,7 @@ footer > p:first-child {
   min-height: calc(100vh - 60px);
   min-height: calc(100svh - 60px);
   overflow: hidden;
-  padding: 0 0 clamp(14px, 2.5vw, 26px);
+  padding: 0;
   color: var(--cream);
   background:
     radial-gradient(ellipse 60% 55% at 72% 42%, rgba(233, 184, 102, 0.28), transparent 70%),
@@ -461,26 +461,57 @@ body.is-playing .hero-glow {
   to { opacity: 1; transform: scale(1.04); }
 }
 
-.hero-inner {
+.intro {
   position: relative;
-  z-index: 1;
+  padding: clamp(48px, 8vw, 96px) 0 clamp(36px, 6vw, 64px);
+  color: var(--cream);
+  background: linear-gradient(180deg, #2e1e18 0%, #24170f 100%);
+}
+
+.intro .hero-copy h1 {
+  text-align: center;
+}
+
+.intro {
+  scroll-margin-top: 60px;
+}
+
+.intro-inner {
   display: flex;
-  flex: 1;
+  flex-direction: column;
   align-items: center;
-  width: min(1320px, 100% - 48px);
+  gap: clamp(28px, 4vw, 44px);
+  width: min(1040px, 100% - 32px);
   margin: 0 auto;
-  padding: clamp(24px, 4vw, 48px) 0;
-  /* the 3D radio sits behind the copy; let drags reach it */
-  pointer-events: none;
+  text-align: center;
 }
 
 .hero-copy {
-  width: min(520px, 42%);
+  max-width: 720px;
 }
 
-.hero-copy a,
-.hero-copy button {
-  pointer-events: auto;
+.hero-copy h1,
+.hero-copy .lede {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+.hero-actions,
+.hero-stats {
+  justify-content: center;
+}
+
+/* Text below the radio fades in as it scrolls into view (only with JS). */
+.js-reveal .reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.js-reveal .reveal.is-visible {
+  opacity: 1;
+  transform: none;
 }
 
 .hero-copy .eyebrow {
@@ -596,10 +627,10 @@ body.is-playing .hero-glow {
    box to frame the 3D model, and the static image uses it before 3D loads. */
 .stage-focus {
   position: absolute;
-  top: 3%;
-  right: 2%;
-  bottom: 118px;
-  left: 42%;
+  top: 4%;
+  right: 4%;
+  bottom: 84px;
+  left: 4%;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -622,23 +653,45 @@ body.is-playing .hero-glow {
 .stage-hint {
   position: absolute;
   left: 50%;
-  bottom: 0;
+  bottom: 46px;
+  z-index: 1;
   margin: 0;
   transform: translateX(-50%);
-  font-size: 0.82rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
   white-space: nowrap;
-  text-align: center;
-  color: rgba(246, 236, 217, 0.6);
-  opacity: 0;
+  color: rgba(246, 236, 217, 0.55);
+  pointer-events: none;
   transition: opacity 0.6s;
 }
 
-.stage.is-ready .stage-hint {
-  opacity: 1;
+body.is-playing .stage-hint {
+  opacity: 0;
 }
 
-.stage.has-interacted .stage-hint {
-  opacity: 0;
+.scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin-left: -15px;
+  font-size: 0.8rem;
+  color: rgba(246, 236, 217, 0.5);
+  border-radius: 50%;
+  animation: cue 2.4s ease-in-out infinite;
+}
+
+.scroll-cue:hover {
+  color: var(--gold);
+}
+
+@keyframes cue {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(5px); }
 }
 
 /* Player deck */
@@ -649,9 +702,10 @@ body.is-playing .hero-glow {
   display: flex;
   align-items: center;
   gap: 12px;
-  width: min(1040px, 100% - 32px);
+  width: 100%;
   margin: 0 auto;
   padding: 12px 18px;
+  text-align: left;
   color: var(--cream);
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(233, 184, 102, 0.22);
@@ -798,37 +852,11 @@ body.is-playing .deck-btn-main {
 }
 
 @media (max-width: 900px) {
-  .hero-inner {
-    align-items: flex-end;
-    padding: 0 0 18px;
-  }
-
   .stage-focus {
-    top: 1%;
+    top: 6%;
     right: 3%;
-    bottom: auto;
+    bottom: 110px;
     left: 3%;
-    height: 46vh;
-    height: 46svh;
-  }
-
-  .hero-copy {
-    width: 100%;
-    margin-top: calc(46vh + 22px);
-    margin-top: calc(46svh + 22px);
-    text-align: center;
-  }
-
-  .hero-copy h1,
-  .hero-copy .lede {
-    margin-left: auto;
-    margin-right: auto;
-    text-align: center;
-  }
-
-  .hero-actions,
-  .hero-stats {
-    justify-content: center;
   }
 }
 
@@ -849,11 +877,11 @@ body.is-playing .deck-btn-main {
   }
 
   .hero-stats {
-    display: none;
+    gap: 18px;
   }
 
   .hero-copy h1 {
-    font-size: 2rem;
+    font-size: 2.2rem;
   }
 
   .hero-copy .lede {
@@ -861,13 +889,7 @@ body.is-playing .deck-btn-main {
     font-size: 0.98rem;
   }
 
-  .hero-copy .eyebrow {
-    display: none;
-  }
 
-  .stage-hint {
-    bottom: -18px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

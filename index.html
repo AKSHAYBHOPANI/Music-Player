@@ -78,17 +78,21 @@
 
 <main>
 
-<section class="hero" aria-labelledby="hero-title">
+<section class="hero" aria-label="3D radio">
   <div class="hero-glow" aria-hidden="true"></div>
   <div class="stage" id="stage">
     <canvas id="recorder-canvas" role="img" aria-label="Interactive 3D vintage tape recorder. Drag to turn it, press its keys to play, pause, stop or skip between songs."></canvas>
     <div class="stage-focus">
       <img class="stage-fallback" src="./caarvaan.png" width="675" height="450" fetchpriority="high" alt="Saregama Caarvaan Player">
-      <p class="stage-hint" aria-hidden="true"><i class="fas fa-hand-pointer"></i> Drag to spin &middot; tap the keys</p>
     </div>
   </div>
-  <div class="hero-inner">
-    <div class="hero-copy">
+  <p class="stage-hint"><i class="fas fa-hand-pointer" aria-hidden="true"></i> Tap play on the radio &middot; drag to spin</p>
+  <a class="scroll-cue" href="#intro" aria-label="Scroll to the song collection"><i class="fas fa-chevron-down" aria-hidden="true"></i></a>
+</section>
+
+<section class="intro" id="intro" aria-labelledby="hero-title">
+  <div class="intro-inner">
+    <div class="hero-copy reveal">
       <p class="eyebrow"><i class="fas fa-record-vinyl" aria-hidden="true"></i> Old is gold &middot; Since 2020</p>
       <h1 id="hero-title">Listen to <span class="accent">5000 old Hindi songs</span></h1>
       <p class="lede">Evergreen Hindi songs from legends like Kishore Kumar, Lata Mangeshkar, R.D Burman and more.</p>
@@ -104,31 +108,29 @@
         <li><strong>1950s&ndash;90s</strong><span>golden era hits</span></li>
       </ul>
     </div>
-
-  </div>
-
-  <div class="deck" id="deck" role="region" aria-label="Music player">
-    <button type="button" class="deck-btn" data-action="rewind" aria-label="Previous song"><i class="fas fa-step-backward" aria-hidden="true"></i></button>
-    <button type="button" class="deck-btn deck-btn-main" data-action="toggle" aria-label="Play">
-      <i class="fas fa-play" aria-hidden="true"></i>
-    </button>
-    <button type="button" class="deck-btn" data-action="forward" aria-label="Next song"><i class="fas fa-step-forward" aria-hidden="true"></i></button>
-    <div class="deck-track">
-      <div class="deck-meta">
-        <span class="deck-title">Retro Carvaan CD &middot; evergreen hits</span>
-        <span class="deck-time"><span data-current>0:00</span> / <span data-duration>--:--</span></span>
+    <div class="deck reveal" id="deck" role="region" aria-label="Music player">
+      <button type="button" class="deck-btn" data-action="rewind" aria-label="Previous song"><i class="fas fa-step-backward" aria-hidden="true"></i></button>
+      <button type="button" class="deck-btn deck-btn-main" data-action="toggle" aria-label="Play">
+        <i class="fas fa-play" aria-hidden="true"></i>
+      </button>
+      <button type="button" class="deck-btn" data-action="forward" aria-label="Next song"><i class="fas fa-step-forward" aria-hidden="true"></i></button>
+      <div class="deck-track">
+        <div class="deck-meta">
+          <span class="deck-title">Retro Carvaan CD &middot; evergreen hits</span>
+          <span class="deck-time"><span data-current>0:00</span> / <span data-duration>--:--</span></span>
+        </div>
+        <input type="range" class="deck-seek" min="0" max="1000" value="0" step="1" aria-label="Seek">
       </div>
-      <input type="range" class="deck-seek" min="0" max="1000" value="0" step="1" aria-label="Seek">
+      <label class="deck-volume">
+        <i class="fas fa-volume-up" aria-hidden="true"></i>
+        <span class="visually-hidden">Volume</span>
+        <input type="range" min="0" max="1" step="0.01" value="0.9">
+      </label>
+      <audio id="audio" class="deck-audio" controls controlslist="nodownload" preload="metadata">
+        <source src="Retro%20SaReGaMa%20Carvaan%20CD.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+      </audio>
     </div>
-    <label class="deck-volume">
-      <i class="fas fa-volume-up" aria-hidden="true"></i>
-      <span class="visually-hidden">Volume</span>
-      <input type="range" min="0" max="1" step="0.01" value="0.9">
-    </label>
-    <audio id="audio" class="deck-audio" controls controlslist="nodownload" preload="metadata">
-      <source src="Retro%20SaReGaMa%20Carvaan%20CD.mp3" type="audio/mpeg">
-      Your browser does not support the audio element.
-    </audio>
   </div>
 </section>
 

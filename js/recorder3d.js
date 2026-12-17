@@ -708,7 +708,9 @@ export function createRecorderScene({ canvas, stage, deck, onReady }) {
     }
     const tanHalf = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
     const fitH = (4.5 / 2 / tanHalf) * (h / fh);
-    const fitW = (5.7 / 2 / (tanHalf * camera.aspect)) * (w / fw);
+    // on tall phone screens, frame a little tighter so the radio reads bigger
+    const span = fw / fh < 0.9 ? 5.0 : 5.7;
+    const fitW = (span / 2 / (tanHalf * camera.aspect)) * (w / fw);
     const dist = Math.max(fitH, fitW);
     camera.position.set(0, dist * 0.16 + 0.4, dist);
     camera.lookAt(lookAt);
