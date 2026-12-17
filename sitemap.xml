@@ -1,72 +1,378 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset
-      xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-      xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
-            http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
-<!-- created with Free Online Sitemap Generator www.xml-sitemaps.com -->
-
-
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url>
-  <loc>https://saregamacarvaansongs.xyz/</loc>
-  <lastmod>2023-09-16T16:36:09+00:00</lastmod>
-  <priority>1.00</priority>
+  <loc>https://saregamacarvaansongs.xyz/Classic-Hindi-Songs/80s-hindi-songs/</loc>
+  <lastmod>2026-12-17</lastmod>
+  <priority>0.70</priority>
 </url>
 <url>
-  <loc>https://saregamacarvaansongs.xyz/about-us/</loc>
-  <lastmod>2023-09-16T16:36:09+00:00</lastmod>
-  <priority>0.80</priority>
+  <loc>https://saregamacarvaansongs.xyz/Classic-Hindi-Songs/90s-hindi-songs/</loc>
+  <lastmod>2026-12-17</lastmod>
+  <priority>0.70</priority>
 </url>
 <url>
-  <loc>https://saregamacarvaansongs.xyz/dmca/</loc>
-  <lastmod>2023-09-16T16:36:09+00:00</lastmod>
-  <priority>0.80</priority>
+  <loc>https://saregamacarvaansongs.xyz/Classic-Hindi-Songs/best-hindi-songs/</loc>
+  <lastmod>2026-12-17</lastmod>
+  <priority>0.70</priority>
 </url>
 <url>
-  <loc>https://saregamacarvaansongs.xyz/contact/</loc>
-  <lastmod>2023-09-16T16:36:09+00:00</lastmod>
-  <priority>0.80</priority>
+  <loc>https://saregamacarvaansongs.xyz/Classic-Hindi-Songs/bollywood-hindi-songs/</loc>
+  <lastmod>2026-12-17</lastmod>
+  <priority>0.70</priority>
 </url>
 <url>
-  <loc>https://saregamacarvaansongs.xyz/Retro-Saregama-Carvaan-Songs-List/</loc>
-  <lastmod>2023-09-16T16:36:09+00:00</lastmod>
-  <priority>0.80</priority>
+  <loc>https://saregamacarvaansongs.xyz/Classic-Hindi-Songs/hindi-songs/</loc>
+  <lastmod>2026-12-17</lastmod>
+  <priority>0.70</priority>
 </url>
 <url>
-  <loc>https://saregamacarvaansongs.xyz/Retro-Saregama-Carvaan-Songs-Artistes-List/</loc>
-  <lastmod>2023-09-16T16:36:09+00:00</lastmod>
-  <priority>0.80</priority>
+  <loc>https://saregamacarvaansongs.xyz/Classic-Hindi-Songs/</loc>
+  <lastmod>2026-12-17</lastmod>
+  <priority>0.70</priority>
 </url>
 <url>
-  <loc>https://saregamacarvaansongs.xyz/Saregama-Carvaan-Review/</loc>
-  <lastmod>2023-09-16T16:36:09+00:00</lastmod>
-  <priority>0.80</priority>
+  <loc>https://saregamacarvaansongs.xyz/Classic-Hindi-Songs/old-song/</loc>
+  <lastmod>2026-12-17</lastmod>
+  <priority>0.70</priority>
 </url>
 <url>
   <loc>https://saregamacarvaansongs.xyz/Guru-Nanak-Ardas/</loc>
-  <lastmod>2023-09-16T16:36:09+00:00</lastmod>
-  <priority>0.80</priority>
+  <lastmod>2026-12-17</lastmod>
+  <priority>0.70</priority>
+</url>
+<url>
+  <loc>https://saregamacarvaansongs.xyz/Indian-Music-Genres/bhangra-music/</loc>
+  <lastmod>2026-12-17</lastmod>
+  <priority>0.70</priority>
+</url>
+<url>
+  <loc>https://saregamacarvaansongs.xyz/Indian-Music-Genres/carnatic-music/</loc>
+  <lastmod>2026-12-17</lastmod>
+  <priority>0.70</priority>
+</url>
+<url>
+  <loc>https://saregamacarvaansongs.xyz/Indian-Music-Genres/hindi-bhajan/</loc>
+  <lastmod>2026-12-17</lastmod>
+  <priority>0.70</priority>
+</url>
+<url>
+  <loc>https://saregamacarvaansongs.xyz/Indian-Music-Genres/hindustani-music/</loc>
+  <lastmod>2026-12-17</lastmod>
+  <priority>0.70</priority>
+</url>
+<url>
+  <loc>https://saregamacarvaansongs.xyz/Indian-Music-Genres/</loc>
+  <lastmod>2026-12-17</lastmod>
+  <priority>0.70</priority>
+</url>
+<url>
+  <loc>https://saregamacarvaansongs.xyz/Indian-Music-Genres/indian-pop/</loc>
+  <lastmod>2026-12-17</lastmod>
+  <priority>0.70</priority>
+</url>
+<url>
+  <loc>https://saregamacarvaansongs.xyz/Indian-Music-Genres/indian-song/</loc>
+  <lastmod>2026-12-17</lastmod>
+  <priority>0.70</priority>
+</url>
+<url>
+  <loc>https://saregamacarvaansongs.xyz/Indian-Music-Streaming/all-india-radio-live/</loc>
+  <lastmod>2026-12-17</lastmod>
+  <priority>0.70</priority>
+</url>
+<url>
+  <loc>https://saregamacarvaansongs.xyz/Indian-Music-Streaming/hindi-radio/</loc>
+  <lastmod>2026-12-17</lastmod>
+  <priority>0.70</priority>
+</url>
+<url>
+  <loc>https://saregamacarvaansongs.xyz/Indian-Music-Streaming/</loc>
+  <lastmod>2026-12-17</lastmod>
+  <priority>0.70</priority>
+</url>
+<url>
+  <loc>https://saregamacarvaansongs.xyz/Indian-Music-Streaming/indian-fm/</loc>
+  <lastmod>2026-12-17</lastmod>
+  <priority>0.70</priority>
+</url>
+<url>
+  <loc>https://saregamacarvaansongs.xyz/Indian-Music-Streaming/indian-music-download/</loc>
+  <lastmod>2026-12-17</lastmod>
+  <priority>0.70</priority>
+</url>
+<url>
+  <loc>https://saregamacarvaansongs.xyz/Music-by-Artist/asha-bhosle/</loc>
+  <lastmod>2026-12-17</lastmod>
+  <priority>0.70</priority>
+</url>
+<url>
+  <loc>https://saregamacarvaansongs.xyz/Music-by-Artist/geeta-dutt/</loc>
+  <lastmod>2026-12-17</lastmod>
+  <priority>0.70</priority>
+</url>
+<url>
+  <loc>https://saregamacarvaansongs.xyz/Music-by-Artist/hemant-kumar/</loc>
+  <lastmod>2026-12-17</lastmod>
+  <priority>0.70</priority>
+</url>
+<url>
+  <loc>https://saregamacarvaansongs.xyz/Music-by-Artist/</loc>
+  <lastmod>2026-12-17</lastmod>
+  <priority>0.70</priority>
+</url>
+<url>
+  <loc>https://saregamacarvaansongs.xyz/Music-by-Artist/jagjit-singh/</loc>
+  <lastmod>2026-12-17</lastmod>
+  <priority>0.70</priority>
+</url>
+<url>
+  <loc>https://saregamacarvaansongs.xyz/Music-by-Artist/kishore-kumar-songs/</loc>
+  <lastmod>2026-12-17</lastmod>
+  <priority>0.70</priority>
+</url>
+<url>
+  <loc>https://saregamacarvaansongs.xyz/Old-Bollywood-Songs/classic-bollywood-songs/</loc>
+  <lastmod>2026-12-17</lastmod>
+  <priority>0.70</priority>
+</url>
+<url>
+  <loc>https://saregamacarvaansongs.xyz/Old-Bollywood-Songs/</loc>
+  <lastmod>2026-12-17</lastmod>
+  <priority>0.70</priority>
+</url>
+<url>
+  <loc>https://saregamacarvaansongs.xyz/Old-Bollywood-Songs/old-is-gold-bollywood-songs-list/</loc>
+  <lastmod>2026-12-17</lastmod>
+  <priority>0.70</priority>
+</url>
+<url>
+  <loc>https://saregamacarvaansongs.xyz/Old-Bollywood-Songs/old-is-gold-hindi-songs-list/</loc>
+  <lastmod>2026-12-17</lastmod>
+  <priority>0.70</priority>
+</url>
+<url>
+  <loc>https://saregamacarvaansongs.xyz/Old-Bollywood-Songs/top-old-hindi-songs/</loc>
+  <lastmod>2026-12-17</lastmod>
+  <priority>0.70</priority>
+</url>
+<url>
+  <loc>https://saregamacarvaansongs.xyz/Retro-Saregama-Carvaan-Songs-Artistes-List/</loc>
+  <lastmod>2026-12-17</lastmod>
+  <priority>0.70</priority>
+</url>
+<url>
+  <loc>https://saregamacarvaansongs.xyz/Retro-Saregama-Carvaan-Songs-List/</loc>
+  <lastmod>2026-12-17</lastmod>
+  <priority>0.90</priority>
 </url>
 <url>
   <loc>https://saregamacarvaansongs.xyz/Saregama-Carvaan-On-Gaana/</loc>
-  <lastmod>2023-09-16T16:36:09+00:00</lastmod>
-  <priority>0.80</priority>
+  <lastmod>2026-12-17</lastmod>
+  <priority>0.70</priority>
+</url>
+<url>
+  <loc>https://saregamacarvaansongs.xyz/Saregama-Carvaan-Review/</loc>
+  <lastmod>2026-12-17</lastmod>
+  <priority>0.70</priority>
+</url>
+<url>
+  <loc>https://saregamacarvaansongs.xyz/Saregama-Carvaan-Stations/Anand-Bakshi-Songs/</loc>
+  <lastmod>2026-12-17</lastmod>
+  <priority>0.90</priority>
+</url>
+<url>
+  <loc>https://saregamacarvaansongs.xyz/Saregama-Carvaan-Stations/Asha-Bhosle-Songs/</loc>
+  <lastmod>2026-12-17</lastmod>
+  <priority>0.90</priority>
+</url>
+<url>
+  <loc>https://saregamacarvaansongs.xyz/Saregama-Carvaan-Stations/Film-Instrumental-Songs/</loc>
+  <lastmod>2026-12-17</lastmod>
+  <priority>0.90</priority>
+</url>
+<url>
+  <loc>https://saregamacarvaansongs.xyz/Saregama-Carvaan-Stations/Geetmala-Songs/</loc>
+  <lastmod>2026-12-17</lastmod>
+  <priority>0.90</priority>
+</url>
+<url>
+  <loc>https://saregamacarvaansongs.xyz/Saregama-Carvaan-Stations/Ghazal-Songs/</loc>
+  <lastmod>2026-12-17</lastmod>
+  <priority>0.90</priority>
+</url>
+<url>
+  <loc>https://saregamacarvaansongs.xyz/Saregama-Carvaan-Stations/Gulzar-Songs/</loc>
+  <lastmod>2026-12-17</lastmod>
+  <priority>0.90</priority>
+</url>
+<url>
+  <loc>https://saregamacarvaansongs.xyz/Saregama-Carvaan-Stations/Happy-Songs/</loc>
+  <lastmod>2026-12-17</lastmod>
+  <priority>0.90</priority>
+</url>
+<url>
+  <loc>https://saregamacarvaansongs.xyz/Saregama-Carvaan-Stations/Hasrat-Jaipuri-Songs/</loc>
+  <lastmod>2026-12-17</lastmod>
+  <priority>0.90</priority>
+</url>
+<url>
+  <loc>https://saregamacarvaansongs.xyz/Saregama-Carvaan-Stations/Hemant-Kumar-and-Geeta-Dutt-Songs/</loc>
+  <lastmod>2026-12-17</lastmod>
+  <priority>0.90</priority>
+</url>
+<url>
+  <loc>https://saregamacarvaansongs.xyz/Saregama-Carvaan-Stations/Hindustani-Classical-Instrumental-Songs/</loc>
+  <lastmod>2026-12-17</lastmod>
+  <priority>0.90</priority>
+</url>
+<url>
+  <loc>https://saregamacarvaansongs.xyz/Saregama-Carvaan-Stations/Jagjit-Singh-Songs/</loc>
+  <lastmod>2026-12-17</lastmod>
+  <priority>0.90</priority>
+</url>
+<url>
+  <loc>https://saregamacarvaansongs.xyz/Saregama-Carvaan-Stations/Javed-Akhtar-and-Kaifi-Azmi-Songs/</loc>
+  <lastmod>2026-12-17</lastmod>
+  <priority>0.90</priority>
+</url>
+<url>
+  <loc>https://saregamacarvaansongs.xyz/Saregama-Carvaan-Stations/Kalyanji-Anandji-Songs/</loc>
+  <lastmod>2026-12-17</lastmod>
+  <priority>0.90</priority>
+</url>
+<url>
+  <loc>https://saregamacarvaansongs.xyz/Saregama-Carvaan-Stations/Kishore-Kumar-Songs/</loc>
+  <lastmod>2026-12-17</lastmod>
+  <priority>0.90</priority>
+</url>
+<url>
+  <loc>https://saregamacarvaansongs.xyz/Saregama-Carvaan-Stations/Lata-Mangeshkar-Songs/</loc>
+  <lastmod>2026-12-17</lastmod>
+  <priority>0.90</priority>
+</url>
+<url>
+  <loc>https://saregamacarvaansongs.xyz/Saregama-Carvaan-Stations/Laxmikant-Pyarelal-Songs/</loc>
+  <lastmod>2026-12-17</lastmod>
+  <priority>0.90</priority>
+</url>
+<url>
+  <loc>https://saregamacarvaansongs.xyz/Saregama-Carvaan-Stations/Majrooh-Sultanpuri-Songs/</loc>
+  <lastmod>2026-12-17</lastmod>
+  <priority>0.90</priority>
+</url>
+<url>
+  <loc>https://saregamacarvaansongs.xyz/Saregama-Carvaan-Stations/Manna-Dey-Songs/</loc>
+  <lastmod>2026-12-17</lastmod>
+  <priority>0.90</priority>
+</url>
+<url>
+  <loc>https://saregamacarvaansongs.xyz/Saregama-Carvaan-Stations/Mohammed-Rafi-Songs/</loc>
+  <lastmod>2026-12-17</lastmod>
+  <priority>0.90</priority>
+</url>
+<url>
+  <loc>https://saregamacarvaansongs.xyz/Saregama-Carvaan-Stations/Mukesh-Songs/</loc>
+  <lastmod>2026-12-17</lastmod>
+  <priority>0.90</priority>
+</url>
+<url>
+  <loc>https://saregamacarvaansongs.xyz/Saregama-Carvaan-Stations/Naushad-Songs/</loc>
+  <lastmod>2026-12-17</lastmod>
+  <priority>0.90</priority>
+</url>
+<url>
+  <loc>https://saregamacarvaansongs.xyz/Saregama-Carvaan-Stations/O-P-Nayyar-Songs/</loc>
+  <lastmod>2026-12-17</lastmod>
+  <priority>0.90</priority>
+</url>
+<url>
+  <loc>https://saregamacarvaansongs.xyz/Saregama-Carvaan-Stations/R-D-Burman-Songs/</loc>
+  <lastmod>2026-12-17</lastmod>
+  <priority>0.90</priority>
+</url>
+<url>
+  <loc>https://saregamacarvaansongs.xyz/Saregama-Carvaan-Stations/Romantic-Songs/</loc>
+  <lastmod>2026-12-17</lastmod>
+  <priority>0.90</priority>
+</url>
+<url>
+  <loc>https://saregamacarvaansongs.xyz/Saregama-Carvaan-Stations/S-D-Burman-Songs/</loc>
+  <lastmod>2026-12-17</lastmod>
+  <priority>0.90</priority>
+</url>
+<url>
+  <loc>https://saregamacarvaansongs.xyz/Saregama-Carvaan-Stations/Sad-Songs/</loc>
+  <lastmod>2026-12-17</lastmod>
+  <priority>0.90</priority>
+</url>
+<url>
+  <loc>https://saregamacarvaansongs.xyz/Saregama-Carvaan-Stations/Sahir-Ludhianvi-Songs/</loc>
+  <lastmod>2026-12-17</lastmod>
+  <priority>0.90</priority>
+</url>
+<url>
+  <loc>https://saregamacarvaansongs.xyz/Saregama-Carvaan-Stations/Shakti-Songs/</loc>
+  <lastmod>2026-12-17</lastmod>
+  <priority>0.90</priority>
+</url>
+<url>
+  <loc>https://saregamacarvaansongs.xyz/Saregama-Carvaan-Stations/Shankar-Jaikishan-Songs/</loc>
+  <lastmod>2026-12-17</lastmod>
+  <priority>0.90</priority>
+</url>
+<url>
+  <loc>https://saregamacarvaansongs.xyz/Saregama-Carvaan-Stations/Spiritual-Songs/</loc>
+  <lastmod>2026-12-17</lastmod>
+  <priority>0.90</priority>
+</url>
+<url>
+  <loc>https://saregamacarvaansongs.xyz/Saregama-Carvaan-Stations/Sufi-Songs/</loc>
+  <lastmod>2026-12-17</lastmod>
+  <priority>0.90</priority>
+</url>
+<url>
+  <loc>https://saregamacarvaansongs.xyz/Saregama-Carvaan-Stations/Talat-Mahmood-Songs/</loc>
+  <lastmod>2026-12-17</lastmod>
+  <priority>0.90</priority>
+</url>
+<url>
+  <loc>https://saregamacarvaansongs.xyz/Saregama-Carvaan-Stations/</loc>
+  <lastmod>2026-12-17</lastmod>
+  <priority>0.90</priority>
+</url>
+<url>
+  <loc>https://saregamacarvaansongs.xyz/about-us/</loc>
+  <lastmod>2026-12-17</lastmod>
+  <priority>0.30</priority>
+</url>
+<url>
+  <loc>https://saregamacarvaansongs.xyz/contact/</loc>
+  <lastmod>2026-12-17</lastmod>
+  <priority>0.30</priority>
 </url>
 <url>
   <loc>https://saregamacarvaansongs.xyz/disclaimer/</loc>
-  <lastmod>2023-09-16T16:36:09+00:00</lastmod>
-  <priority>0.80</priority>
+  <lastmod>2026-12-17</lastmod>
+  <priority>0.30</priority>
+</url>
+<url>
+  <loc>https://saregamacarvaansongs.xyz/dmca/</loc>
+  <lastmod>2026-12-17</lastmod>
+  <priority>0.30</priority>
+</url>
+<url>
+  <loc>https://saregamacarvaansongs.xyz/</loc>
+  <lastmod>2026-12-17</lastmod>
+  <priority>1.00</priority>
 </url>
 <url>
   <loc>https://saregamacarvaansongs.xyz/privacy-policy/</loc>
-  <lastmod>2023-09-16T16:36:09+00:00</lastmod>
-  <priority>0.80</priority>
+  <lastmod>2026-12-17</lastmod>
+  <priority>0.30</priority>
 </url>
 <url>
   <loc>https://saregamacarvaansongs.xyz/Retro-Saregama-Carvaan-Songs-List/9c36fa90-d2aa-11eb-a980-0cc47a792c0a_id_9c36fa90-d2aa-11eb-a980-0cc47a792c0a.html</loc>
-  <lastmod>2023-09-16T16:36:09+00:00</lastmod>
-  <priority>0.64</priority>
+  <lastmod>2026-12-17</lastmod>
+  <priority>0.40</priority>
 </url>
-
-
 </urlset>
