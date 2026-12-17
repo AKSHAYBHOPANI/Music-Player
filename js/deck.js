@@ -2,7 +2,10 @@
 // live levels (from a Web Audio analyser when the browser allows it) so the
 // 3D recorder can react to the music.
 
+import { TRACKS, trackIndexAt } from './tracks.js';
+
 const SKIP_SECONDS = 15;
+const RESTART_GRACE = 4; // seconds into a song before "previous" restarts it
 
 function formatTime(sec) {
   if (!isFinite(sec) || sec < 0) return '--:--';
@@ -21,6 +24,8 @@ export function createDeck({ audio, root = document }) {
   const currentEl = root.querySelector('[data-current]');
   const durationEl = root.querySelector('[data-duration]');
   const toggles = root.querySelectorAll('[data-action="toggle"]');
+  const titleEl = root.querySelector('.deck-title');
+  const defaultTitle = titleEl ? titleEl.textContent : '';
 
   let ctx = null;
   let analyser = null;
@@ -35,11 +40,41 @@ export function createDeck({ audio, root = document }) {
 
   const emit = () => listeners.forEach((fn) => fn(state()));
 
+  // Songs that start inside the loaded file (the preview uses a shorter cut).
+  function tracks() {
+    const d = audio.duration;
+    return isFinite(d) && d > 0 ? TRACKS.filter((t) => t.start < d - 1) : TRACKS.slice(0, 1);
+  }
+
+  function track() {
+    const list = tracks();
+    const index = trackIndexAt(list, audio.currentTime || 0);
+    const t = list[index];
+    const next = list[index + 1];
+    const end = next ? next.start : audio.duration || t.start;
+    return {
+      index,
+      number: index + 1,
+      total: list.length,
+      title: t.title || '',
+      film: t.film || '',
+      elapsed: Math.max(0, (audio.currentTime || 0) - t.start),
+      length: Math.max(0, end - t.start),
+    };
+  }
+
+  function trackLabel(tr) {
+    if (tr.title) return `${tr.number}. ${tr.title}${tr.film ? ` (${tr.film})` : ''}`;
+    return `Song ${tr.number} of ${tr.total}`;
+  }
+
   function state() {
     return {
       playing: !audio.paused && !audio.ended,
       progress: audio.duration ? audio.currentTime / audio.duration : 0,
       volume: audio.volume,
+      started: (audio.currentTime || 0) > 0.05 || !audio.paused,
+      track: track(),
     };
   }
 
@@ -102,6 +137,24 @@ export function createDeck({ audio, root = document }) {
     audio.currentTime = Math.min(Math.max(0, audio.currentTime + seconds), audio.duration - 0.5);
   }
 
+  function seekTo(time) {
+    if (!isFinite(audio.duration)) return;
+    audio.currentTime = Math.min(Math.max(0, time), audio.duration - 0.5);
+  }
+
+  function nextSong() {
+    const list = tracks();
+    const i = trackIndexAt(list, audio.currentTime || 0);
+    if (list[i + 1]) seekTo(list[i + 1].start + 0.05);
+  }
+
+  function prevSong() {
+    const list = tracks();
+    const i = trackIndexAt(list, audio.currentTime || 0);
+    const into = (audio.currentTime || 0) - list[i].start;
+    seekTo(into > RESTART_GRACE || i === 0 ? list[i].start + 0.05 : list[i - 1].start + 0.05);
+  }
+
   // Levels for the visuals. Without an analyser we fake a gentle signal.
   function getLevels(time) {
     const playing = !audio.paused;
@@ -148,7 +201,27 @@ export function createDeck({ audio, root = document }) {
     });
   }
 
+  let lastTrackKey = '';
+  function renderTrack() {
+    if (!isFinite(audio.duration)) return;
+    const tr = track();
+    const key = `${tr.number}/${tr.total}/${tr.title}`;
+    if (key === lastTrackKey) return;
+    lastTrackKey = key;
+    if (titleEl) titleEl.textContent = audio.currentTime > 0.05 || !audio.paused ? trackLabel(tr) : defaultTitle;
+    if ('mediaSession' in navigator && window.MediaMetadata) {
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: tr.title || `Song ${tr.number} of ${tr.total}`,
+        artist: tr.film || 'Evergreen Hindi classics',
+        album: 'Retro Carvaan CD',
+        artwork: [{ src: new URL('favicon.jpg', location.href).href, sizes: '900x900', type: 'image/jpeg' }],
+      });
+    }
+    emit();
+  }
+
   function renderTime() {
+    renderTrack();
     currentEl.textContent = formatTime(audio.currentTime);
     durationEl.textContent = formatTime(audio.duration);
     if (!seeking && audio.duration) {
@@ -161,8 +234,8 @@ export function createDeck({ audio, root = document }) {
     if (!btn) return;
     const action = btn.dataset.action;
     if (action === 'toggle') toggle();
-    if (action === 'rewind') skip(-SKIP_SECONDS);
-    if (action === 'forward') skip(SKIP_SECONDS);
+    if (action === 'rewind') prevSong();
+    if (action === 'forward') nextSong();
   });
 
   seek.addEventListener('input', () => {
@@ -180,6 +253,8 @@ export function createDeck({ audio, root = document }) {
 
   ['play', 'pause', 'ended', 'volumechange'].forEach((ev) =>
     audio.addEventListener(ev, () => {
+      if (ev === 'play') lastTrackKey = '';
+      renderTrack();
       render();
       emit();
     })
@@ -197,6 +272,8 @@ export function createDeck({ audio, root = document }) {
     navigator.mediaSession.setActionHandler('pause', pause);
     navigator.mediaSession.setActionHandler('seekbackward', () => skip(-SKIP_SECONDS));
     navigator.mediaSession.setActionHandler('seekforward', () => skip(SKIP_SECONDS));
+    navigator.mediaSession.setActionHandler('previoustrack', prevSong);
+    navigator.mediaSession.setActionHandler('nexttrack', nextSong);
   }
 
   render();
@@ -210,6 +287,8 @@ export function createDeck({ audio, root = document }) {
     toggle,
     stop,
     skip,
+    nextSong,
+    prevSong,
     state,
     getLevels,
     setVolume(v) {

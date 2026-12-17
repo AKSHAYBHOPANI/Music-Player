@@ -80,7 +80,7 @@ function grilleTexture() {
 }
 
 function dialTexture() {
-  return canvasTexture(1024, 200, (ctx, w, h) => {
+  return canvasTexture(1024, 112, (ctx, w, h) => {
     const g = ctx.createLinearGradient(0, 0, 0, h);
     g.addColorStop(0, '#ffcf86');
     g.addColorStop(1, '#f0a14e');
@@ -90,27 +90,106 @@ function dialTexture() {
     ctx.strokeStyle = '#3a1d0e';
     ctx.font = '600 26px Georgia, serif';
     ctx.textBaseline = 'middle';
-    ctx.fillText('FM', 20, 52);
-    ctx.fillText('MW', 20, 148);
+    ctx.fillText('FM', 20, 36);
     const fm = [88, 92, 96, 100, 104, 108];
-    const mw = [530, 600, 800, 1000, 1200, 1600];
     ctx.font = '22px Georgia, serif';
     ctx.textAlign = 'center';
-    fm.forEach((v, i) => ctx.fillText(String(v), 120 + i * 168, 52));
-    mw.forEach((v, i) => ctx.fillText(String(v), 120 + i * 168, 148));
+    fm.forEach((v, i) => ctx.fillText(String(v), 120 + i * 168, 34));
     ctx.lineWidth = 2;
     for (let x = 90; x < w - 40; x += 21) {
       const long = (x - 90) % 84 === 0;
       ctx.beginPath();
-      ctx.moveTo(x, 100 - (long ? 18 : 9));
-      ctx.lineTo(x, 100 + (long ? 18 : 9));
+      ctx.moveTo(x, 80 - (long ? 16 : 8));
+      ctx.lineTo(x, 80 + (long ? 16 : 8));
       ctx.stroke();
     }
     ctx.beginPath();
-    ctx.moveTo(80, 100);
-    ctx.lineTo(w - 30, 100);
+    ctx.moveTo(80, 80);
+    ctx.lineTo(w - 30, 80);
     ctx.stroke();
   });
+}
+
+// Amber display strip that shows the current song. Redrawn as it scrolls.
+function createSongDisplay() {
+  const width = 1024;
+  const height = 72;
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext('2d');
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
+  const FONT = '700 38px "Courier New", Courier, monospace';
+  const pad = (n) => String(n).padStart(2, '0');
+  const fmt = (sec) => `${Math.floor(sec / 60)}:${pad(Math.floor(sec % 60))}`;
+  let lastKey = '';
+
+  function draw({ number, text, right, offset, on }) {
+    const key = `${number}|${text}|${right}|${Math.round(offset)}|${on}`;
+    if (key === lastKey) return;
+    lastKey = key;
+    ctx.fillStyle = '#140904';
+    ctx.fillRect(0, 0, width, height);
+    // faint unlit segments, like a real display
+    ctx.fillStyle = 'rgba(255, 170, 70, 0.05)';
+    for (let x = 6; x < width; x += 8) ctx.fillRect(x, 8, 5, height - 16);
+    const lit = on ? '#ffb347' : '#8a5a2a';
+    ctx.font = FONT;
+    ctx.textBaseline = 'middle';
+    ctx.shadowColor = on ? 'rgba(255, 150, 40, 0.9)' : 'transparent';
+    ctx.shadowBlur = on ? 14 : 0;
+    ctx.fillStyle = lit;
+    // song number
+    ctx.textAlign = 'left';
+    ctx.fillText(pad(number), 20, height / 2 + 2);
+    // time on the right
+    ctx.textAlign = 'right';
+    ctx.fillText(right, width - 20, height / 2 + 2);
+    // title, scrolling when it doesn't fit
+    const left = 110;
+    const boxW = width - left - 150;
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(left, 0, boxW, height);
+    ctx.clip();
+    ctx.textAlign = 'left';
+    const tw = ctx.measureText(text).width;
+    if (tw <= boxW) {
+      ctx.fillText(text, left, height / 2 + 2);
+    } else {
+      const span = tw + 120;
+      const x = left - (offset % span);
+      ctx.fillText(text, x, height / 2 + 2);
+      ctx.fillText(text, x + span, height / 2 + 2);
+    }
+    ctx.restore();
+    ctx.shadowBlur = 0;
+    tex.needsUpdate = true;
+  }
+
+  let offset = 0;
+  function update(st, dt) {
+    const tr = st.track;
+    const text = (tr.title ? `${tr.title}${tr.film ? ` - ${tr.film}` : ''}` : `Song ${tr.number} of ${tr.total}`).toUpperCase();
+    const textKey = text;
+    if (textKey !== update.prevText) {
+      update.prevText = textKey;
+      offset = -60;
+    }
+    if (st.playing) offset += dt * 70;
+    const shown = st.started ? text : 'PRESS PLAY';
+    draw({
+      number: tr.number,
+      text: shown,
+      right: st.playing ? fmt(tr.elapsed) : st.started ? 'PAUSE' : fmt(0),
+      offset: Math.max(0, offset),
+      on: st.playing || !st.started,
+    });
+  }
+
+  return { texture: tex, update };
 }
 
 function vuTexture() {
@@ -324,15 +403,28 @@ function buildRecorder() {
   const dialMat = new THREE.MeshStandardMaterial({
     map: dialTexture(), emissive: '#ffb25c', emissiveIntensity: 0.35, roughness: 0.4,
   });
-  const dial = new THREE.Mesh(new THREE.PlaneGeometry(2.25, 0.4), dialMat);
-  dial.position.set(-0.68, 0.74, FRONT + 0.035);
+  const dial = new THREE.Mesh(new THREE.PlaneGeometry(2.25, 0.246), dialMat);
+  dial.position.set(-0.68, 0.875, FRONT + 0.035);
   root.add(dial);
   m.dialMat = dialMat;
 
-  const dialNeedle = new THREE.Mesh(new THREE.BoxGeometry(0.018, 0.4, 0.01), new THREE.MeshStandardMaterial({ color: '#c0301e', emissive: '#ff3b1f', emissiveIntensity: 0.6 }));
-  dialNeedle.position.set(-0.9, 0.74, FRONT + 0.045);
+  const dialNeedle = new THREE.Mesh(new THREE.BoxGeometry(0.018, 0.25, 0.01), new THREE.MeshStandardMaterial({ color: '#c0301e', emissive: '#ff3b1f', emissiveIntensity: 0.6 }));
+  dialNeedle.position.set(-0.9, 0.875, FRONT + 0.045);
   root.add(dialNeedle);
   m.dialNeedle = dialNeedle;
+
+  // Song display under the dial
+  const lcdFrame = cast(new THREE.Mesh(new RoundedBoxGeometry(2.29, 0.21, 0.04, 3, 0.02), dark));
+  lcdFrame.position.set(-0.68, 0.6, FRONT + 0.02);
+  root.add(lcdFrame);
+  const songDisplay = createSongDisplay();
+  const lcd = new THREE.Mesh(
+    new THREE.PlaneGeometry(2.21, 0.155),
+    new THREE.MeshBasicMaterial({ map: songDisplay.texture, toneMapped: false })
+  );
+  lcd.position.set(-0.68, 0.6, FRONT + 0.042);
+  root.add(lcd);
+  m.songDisplay = songDisplay;
 
   const vuFrame = cast(new THREE.Mesh(new RoundedBoxGeometry(0.98, 0.5, 0.05, 3, 0.03), dark));
   vuFrame.position.set(1.25, 0.74, FRONT + 0.02);
@@ -648,11 +740,11 @@ export function createRecorderScene({ canvas, stage, deck, onReady }) {
     if (action === 'toggle') deck.toggle();
     if (action === 'stop') deck.stop();
     if (action === 'rewind') {
-      deck.skip(-deck.SKIP_SECONDS);
+      deck.prevSong();
       reelBoost = -6;
     }
     if (action === 'forward') {
-      deck.skip(deck.SKIP_SECONDS);
+      deck.nextSong();
       reelBoost = 6;
     }
   }
@@ -763,6 +855,7 @@ export function createRecorderScene({ canvas, stage, deck, onReady }) {
     recorder.vuMat.emissiveIntensity = recorder.dialMat.emissiveIntensity * 0.8;
     led += ((st.playing ? 2 + lv.rms * 3 : 0.15) - led) * Math.min(1, dt * 10);
     recorder.ledMat.emissiveIntensity = led;
+    recorder.songDisplay.update(st, dt);
 
     // speaker thump
     const thump = 1 + lv.bass * 0.07;
