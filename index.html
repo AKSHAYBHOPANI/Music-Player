@@ -1,136 +1,233 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>Play and Download Saregama Carvaan 5000 Evergreen Songs</title>
-	<meta name="description" content="Listen and Download 5000 evergreen Hindi songs from legends like Kishore Kumar, Lata Mangeshkar, R.D Burman">
+	<title>Play Saregama Carvaan 5000 Evergreen Songs Online</title>
+	<meta name="description" content="Listen to 5000 evergreen Hindi songs from legends like Kishore Kumar, Lata Mangeshkar, R.D Burman">
+	<meta name="theme-color" content="#1b1210">
+	<link rel="canonical" href="https://saregamacarvaansongs.xyz/">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Retro Saregama Carvaan Songs">
+	<meta property="og:title" content="Play Saregama Carvaan 5000 Evergreen Songs Online">
+	<meta property="og:description" content="Listen to 5000 evergreen Hindi songs from legends like Kishore Kumar, Lata Mangeshkar, R.D Burman">
+	<meta property="og:url" content="https://saregamacarvaansongs.xyz/">
+	<meta property="og:image" content="https://saregamacarvaansongs.xyz/caarvaan.png">
+	<meta property="og:image:width" content="675">
+	<meta property="og:image:height" content="450">
+	<meta name="twitter:card" content="summary_large_image">
+	<script type="application/ld+json">
+	{
+	  "@context": "https://schema.org",
+	  "@type": "WebSite",
+	  "name": "Retro Saregama Carvaan Songs",
+	  "url": "https://saregamacarvaansongs.xyz/",
+	  "inLanguage": "en"
+	}
+	</script>
 	<link rel="icon" sizes="57x57" href="./favicon.jpg">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css" rel="stylesheet">
-    <link href="./style.css" rel="stylesheet">
-    <!-- Global site tag (gtag.js) - Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-R2REG2WZ01"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css" rel="stylesheet">
+	<link href="./style.css" rel="stylesheet">
+	<script type="importmap">
+	{
+	  "imports": {
+	    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+	    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+	  }
+	}
+	</script>
+	<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js">
+	<!-- Global site tag (gtag.js) - Google Analytics -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-R2REG2WZ01"></script>
+	<script>
+	  window.dataLayer = window.dataLayer || [];
+	  function gtag(){dataLayer.push(arguments);}
+	  gtag('js', new Date());
 
-  gtag('config', 'G-R2REG2WZ01');
-</script>
-<meta name="google-site-verification" content="N1Krbu_WkY9-Y8q1bI9RRGaJUJBkOrKUzwlT7Ufa7Ts" />
-<script data-ad-client="ca-pub-8593167285005923" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+	  gtag('config', 'G-R2REG2WZ01');
+	</script>
+	<meta name="google-site-verification" content="N1Krbu_WkY9-Y8q1bI9RRGaJUJBkOrKUzwlT7Ufa7Ts" />
+	<script data-ad-client="ca-pub-8593167285005923" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+<script>document.documentElement.classList.add('js');</script>
 </head>
-<body>
+<body class="home">
 
-<body>
-<div class="nav">
-  <input type="checkbox" id="nav-check">
+<header class="nav">
+  <input type="checkbox" id="nav-check" aria-hidden="true">
   <div class="nav-header">
-    <div class="nav-title" style="font-weight: bold;">
+    <a class="nav-title" href="./">
+      <span class="nav-logo" aria-hidden="true"><i class="fas fa-compact-disc"></i></span>
       Retro Saregama Carvaan Songs
-    </div>
+    </a>
   </div>
   <div class="nav-btn">
-    <label for="nav-check">
+    <label for="nav-check" aria-label="Open menu">
       <span></span>
       <span></span>
       <span></span>
     </label>
   </div>
-  
-  <div class="nav-links">
-    <a href="./">Home</a>
+  <nav class="nav-links" aria-label="Main">
+    <a href="./" aria-current="page">Home</a>
     <a href="./about-us">About Us</a>
     <a href="./dmca">DMCA</a>
     <a href="./contact">Contact Us</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero" aria-label="3D radio">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="stage" id="stage">
+    <canvas id="recorder-canvas" role="img" aria-label="Interactive 3D vintage tape recorder. Drag to turn it, press its keys to play, pause, stop or skip between songs."></canvas>
+    <div class="stage-focus">
+      <div class="stage-loader" role="status">
+        <span class="loader-reel" aria-hidden="true"></span>
+        <span class="loader-text">Tuning the radio&hellip;</span>
+      </div>
+      <p class="stage-error">The 3D radio can&rsquo;t load on this device. Scroll down to play the songs.</p>
+    </div>
   </div>
-</div>
-<br><br>
-<div style="text-align: center;">
-<img src="./caarvaan.png" width="350" alt="Saregama Caarvaan Player">
-</div>
-<h2 style="font-weight: bold; text-decoration: underline; text-align: center;">PLAY AND DOWNLOAD 5000 OLD HINDI SONGS</h2>
-<h3 style="text-align: center;">Evergreen Hindi songs from legends like Kishore Kumar, Lata Mangeshkar, R.D Burman and more.</h3>
-<br>
-<div class="player">
-	<audio controls>
-  <source src="Retro SaReGaMa Carvaan CD.mp3" type="audio/ogg">
-</audio>
-</div>
-<br>
-<div style="text-align: center;">
-	<a class="button" href="Retro SaReGaMa Carvaan CD.mp3" download>Download</a>
-  <a class="button" href="https://downloads.yourtechshow.com/2019/01/retro-saregama-carvaan-songs-free.html" download>Google Drive</a>
-  <a class="button" href="https://amzn.to/2IAhyCS">Buy Now</a>
-</div>
-<br>
+  <p class="stage-hint"><i class="fas fa-hand-pointer" aria-hidden="true"></i> Tap play on the radio &middot; drag to spin</p>
+  <a class="scroll-cue" href="#intro" aria-label="Scroll to the song collection"><i class="fas fa-chevron-down" aria-hidden="true"></i></a>
+</section>
 
-<div class="articles">
+<section class="intro" id="intro" aria-labelledby="hero-title">
+  <div class="intro-inner">
+    <div class="hero-copy reveal">
+      <p class="eyebrow"><i class="fas fa-record-vinyl" aria-hidden="true"></i> Old is gold &middot; Since 2020</p>
+      <h1 id="hero-title">Listen to <span class="accent">5000 old Hindi songs</span></h1>
+      <p class="lede">Evergreen Hindi songs from legends like Kishore Kumar, Lata Mangeshkar, R.D Burman and more.</p>
+      <div class="hero-actions">
+        <button type="button" class="button button-primary" data-action="toggle">
+          <i class="fas fa-play" aria-hidden="true"></i> <span data-label>Play now</span>
+        </button>
+        <a class="button" href="https://amzn.to/2IAhyCS" rel="sponsored nofollow"><i class="fas fa-shopping-bag" aria-hidden="true"></i> Buy Now</a>
+      </div>
+      <ul class="hero-stats">
+        <li><strong>5000</strong><span>evergreen songs</span></li>
+        <li><strong>Free</strong><span>to play online</span></li>
+        <li><strong>1950s&ndash;90s</strong><span>golden era hits</span></li>
+      </ul>
+    </div>
+    <div class="deck reveal" id="deck" role="region" aria-label="Music player">
+      <button type="button" class="deck-btn" data-action="rewind" aria-label="Previous song"><i class="fas fa-step-backward" aria-hidden="true"></i></button>
+      <button type="button" class="deck-btn deck-btn-main" data-action="toggle" aria-label="Play">
+        <i class="fas fa-play" aria-hidden="true"></i>
+      </button>
+      <button type="button" class="deck-btn" data-action="forward" aria-label="Next song"><i class="fas fa-step-forward" aria-hidden="true"></i></button>
+      <div class="deck-track">
+        <div class="deck-meta">
+          <span class="deck-title">Retro Carvaan CD &middot; evergreen hits</span>
+          <span class="deck-time"><span data-current>0:00</span> / <span data-duration>--:--</span></span>
+        </div>
+        <input type="range" class="deck-seek" min="0" max="1000" value="0" step="1" aria-label="Seek">
+      </div>
+      <label class="deck-volume">
+        <i class="fas fa-volume-up" aria-hidden="true"></i>
+        <span class="visually-hidden">Volume</span>
+        <input type="range" min="0" max="1" step="0.01" value="0.9">
+      </label>
+      <audio id="audio" class="deck-audio" controls controlslist="nodownload" preload="metadata">
+        <source src="Retro%20SaReGaMa%20Carvaan%20CD.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+      </audio>
+    </div>
+  </div>
+</section>
 
-<a href="./Classic-Hindi-Songs/"><article>
-  <h2>Classic Hindi Songs</h2>
-  <p>Discover the best collection of classic Hindi songs from the golden era of Bollywood. Timeless melodies from legends.</p>
-</article></a>
+<section class="explore" aria-labelledby="explore-title">
+  <h2 id="explore-title" class="section-title">Explore the collection</h2>
+  <div class="articles">
 
-<a href="./Music-by-Artist/"><article>
-  <h2>Music by Artist</h2>
-  <p>Listen to songs by your favorite Bollywood artists. Explore music by legendary singers like Kishore Kumar, Asha Bhosle, and more.</p>
-</article></a>
+  <a href="./Classic-Hindi-Songs/"><article>
+    <i class="fas fa-music" aria-hidden="true"></i>
+    <h3>Classic Hindi Songs</h3>
+    <p>Discover the best collection of classic Hindi songs from the golden era of Bollywood. Timeless melodies from legends.</p>
+  </article></a>
 
-<a href="./Indian-Music-Genres/"><article>
-  <h2>Indian Music Genres</h2>
-  <p>Explore different genres of Indian music. Discover Carnatic, Hindustani, Bhangra, and other traditional Indian music genres.</p>
-</article></a>
+  <a href="./Music-by-Artist/"><article>
+    <i class="fas fa-microphone-alt" aria-hidden="true"></i>
+    <h3>Music by Artist</h3>
+    <p>Listen to songs by your favorite Bollywood artists. Explore music by legendary singers like Kishore Kumar, Asha Bhosle, and more.</p>
+  </article></a>
 
-<a href="./Indian-Music-Streaming/"><article>
-  <h2>Indian Music Streaming</h2>
-  <p>Stream Indian music online. Listen to Hindi radio, Indian FM stations, and download Indian music. Complete guide to streaming.</p>
-</article></a>
+  <a href="./Indian-Music-Genres/"><article>
+    <i class="fas fa-guitar" aria-hidden="true"></i>
+    <h3>Indian Music Genres</h3>
+    <p>Explore different genres of Indian music. Discover Carnatic, Hindustani, Bhangra, and other traditional Indian music genres.</p>
+  </article></a>
 
-<a href="./Old-Bollywood-Songs/"><article>
-  <h2>Old Bollywood Songs</h2>
-  <p>Listen to the best old Bollywood songs collection. Discover old is gold Hindi songs list and classic tracks from the golden era.</p>
-</article></a>
+  <a href="./Indian-Music-Streaming/"><article>
+    <i class="fas fa-broadcast-tower" aria-hidden="true"></i>
+    <h3>Indian Music Streaming</h3>
+    <p>Stream Indian music online. Listen to Hindi radio, Indian FM stations, and download Indian music. Complete guide to streaming.</p>
+  </article></a>
 
-<a href="./Retro-Saregama-Carvaan-Songs-List/"><article>
-  <h2>Songs List</h2>
-  <p>Here is the full list of Saregama Carvaan Songs Player.</p>
-</article></a>
+  <a href="./Old-Bollywood-Songs/"><article>
+    <i class="fas fa-film" aria-hidden="true"></i>
+    <h3>Old Bollywood Songs</h3>
+    <p>Listen to the best old Bollywood songs collection. Discover old is gold Hindi songs list and classic tracks from the golden era.</p>
+  </article></a>
 
-<a href="./Retro-Saregama-Carvaan-Songs-Artistes-List/"><article>
-  <h2>Artistes Lists</h2>
-  <p>Here is the full list of Saregama Carvaan Songs Player Artistes</p>
-</article></a>
+  <a href="./Retro-Saregama-Carvaan-Songs-List/"><article>
+    <i class="fas fa-list-ol" aria-hidden="true"></i>
+    <h3>Songs List</h3>
+    <p>Here is the full list of Saregama Carvaan Songs Player.</p>
+  </article></a>
 
-<a href="./Saregama-Carvaan-Review"><article>
-  <h2>Saregama Carvaan Review</h2>
-  <p>Here is the full Review of Saregama Carvaan Portable Retro Music Player</p>
-</article></a>
+  <a href="./Retro-Saregama-Carvaan-Songs-Artistes-List/"><article>
+    <i class="fas fa-users" aria-hidden="true"></i>
+    <h3>Artistes Lists</h3>
+    <p>Here is the full list of Saregama Carvaan Songs Player Artistes</p>
+  </article></a>
 
-<a href="./Guru-Nanak-Ardas/"><article>
-  <h2>Guru Nanak Ardas</h2>
-  <p>Listen and download peacefull Guru nanak ardas on Retro Saregama Carvaan Songs.</p>
-</article></a>
+  <a href="./Saregama-Carvaan-Review"><article>
+    <i class="fas fa-star" aria-hidden="true"></i>
+    <h3>Saregama Carvaan Review</h3>
+    <p>Here is the full Review of Saregama Carvaan Portable Retro Music Player</p>
+  </article></a>
 
-<a href="./Saregama-Carvaan-On-Gaana"><article>
-  <h2>Saregama Carvaan On Gaana</h2>
-  <p>Listen to Saregama Carvaan Songs on Gaana</p>
-</article></a>
+  <a href="./Guru-Nanak-Ardas/"><article>
+    <i class="fas fa-praying-hands" aria-hidden="true"></i>
+    <h3>Guru Nanak Ardas</h3>
+    <p>Listen to the peaceful Guru Nanak Ardas on Retro Saregama Carvaan Songs.</p>
+  </article></a>
 
-</div>
-<br>
-<div style="text-align: center;">
-<a href="https://chrome.google.com/webstore/detail/saregama-carvaan-songs-ex/dbaieelgmogdchkmpighcfejjcalgkmc" title="Add to Chrome"><img src="./chrome.png" alt="Available On Chrome Web Store" style="width: 300px; text-align: center;"></a></div>
-<br>
+  <a href="./Saregama-Carvaan-On-Gaana"><article>
+    <i class="fas fa-headphones" aria-hidden="true"></i>
+    <h3>Saregama Carvaan On Gaana</h3>
+    <p>Listen to Saregama Carvaan Songs on Gaana</p>
+  </article></a>
+
+  </div>
+</section>
+
+<section class="extension" aria-labelledby="extension-title">
+  <div class="extension-card">
+    <div>
+      <h2 id="extension-title">Take the songs with you</h2>
+      <p>Get the free Chrome extension and play the collection from any tab.</p>
+    </div>
+    <a href="https://chrome.google.com/webstore/detail/saregama-carvaan-songs-ex/dbaieelgmogdchkmpighcfejjcalgkmc" title="Add to Chrome"><img src="./chrome.png" alt="Available On Chrome Web Store" width="248" height="75" loading="lazy"></a>
+  </div>
+</section>
+
+</main>
 
 <footer style="background-color: #FFE9CD; padding-top: 3px; padding-bottom: 3px;">
   <p style="font-weight: bold;">Saregama Carvaan Songs - Since 2020</p>
+  <p class="fan-note">Unofficial fan site, not affiliated with Saregama.</p>
   <p style="padding: 10px; font-size: 14px;">Disclaimer: All credits goes to official Copyright Owners. This website is built for Entertainment Purposes Only. All the information here is collected from various sources and are belived to be in 'Public Domain'. If you have any queries feel free to Contact Us. </p>
   <div class="Nav-Links"><a href="./disclaimer">Disclaimer</a><a href="./privacy-policy">Privacy Policy</a><a href="./contact">Contact Us</a></div>
 </footer>
 
 <!-- Script -->
 <script type="text/javascript" src="./script.js"></script>
+<script type="module" src="./js/home.js"></script>
 
 </body>
 </html>
