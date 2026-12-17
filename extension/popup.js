@@ -1,34 +1,45 @@
 // Popup entry: the same deck and 3D radio as the website, with three.js
 // bundled in the extension (Manifest V3 doesn't allow code from a CDN).
-// A popup closes when you click away, so the place in the CD is saved and
-// the next open picks up from there.
+// The music plays in an offscreen document, so it keeps going after the
+// popup closes; the popup is a remote control that shows the current song.
 import { createDeck } from './js/deck.js';
+import { connectPlayer } from './player-proxy.js';
 
-const POS_KEY = 'carvaan:position';
-const audio = document.getElementById('audio');
-const deck = createDeck({ audio });
+const localAudio = document.getElementById('audio');
+const volumeInput = document.querySelector('.deck-volume input');
 
-const saved = Number(localStorage.getItem(POS_KEY));
-function resume() {
-  if (saved > 5 && saved < audio.duration - 5) {
-    audio.currentTime = saved;
-    document.querySelector('.resume-note').hidden = false;
+async function openPlayer() {
+  if (globalThis.chrome?.offscreen && chrome.runtime?.connect) {
+    try {
+      const proxy = await connectPlayer();
+      // deck.js copies the slider into the player on start, so show the
+      // player's real volume first.
+      volumeInput.value = String(proxy.volume);
+      const deck = createDeck({ audio: proxy });
+      if (proxy.state.resumed) document.querySelector('.resume-note').hidden = false;
+      // The 3D radio reacts to the levels measured in the offscreen page.
+      const levels = { rms: 0, bass: 0, treble: 0 };
+      deck.getLevels = () => {
+        const fresh = !proxy.paused && performance.now() - proxy.levelsAt < 500;
+        const k = fresh ? 0.5 : 0.1;
+        const target = fresh ? proxy.levels : { rms: 0, bass: 0, treble: 0 };
+        levels.rms += (target.rms - levels.rms) * k;
+        levels.bass += (target.bass - levels.bass) * k;
+        levels.treble += (target.treble - levels.treble) * k;
+        return levels;
+      };
+      return deck;
+    } catch (err) {
+      console.warn('Background player unavailable, playing in the popup.', err);
+    }
   }
+  // Fallback: play inside the popup (stops when it closes).
+  localAudio.preload = 'metadata';
+  localAudio.load();
+  return createDeck({ audio: localAudio });
 }
-// The MP3's length may already be known by the time this module runs.
-if (audio.readyState >= 1) resume();
-else audio.addEventListener('loadedmetadata', resume, { once: true });
 
-let lastSave = 0;
-function savePosition(force) {
-  const now = Date.now();
-  if (!force && now - lastSave < 4000) return;
-  lastSave = now;
-  if (audio.currentTime > 0) localStorage.setItem(POS_KEY, String(audio.currentTime));
-}
-audio.addEventListener('timeupdate', () => savePosition(false));
-audio.addEventListener('pause', () => savePosition(true));
-window.addEventListener('pagehide', () => savePosition(true));
+const deck = await openPlayer();
 
 // Space bar plays or pauses, unless a control has focus.
 document.addEventListener('keydown', (e) => {

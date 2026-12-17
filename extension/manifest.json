@@ -3,6 +3,10 @@
   "name": "Saregama Carvaan Songs Extension",
   "version": "2.0",
   "description": "Play 5,000 evergreen Saregama Carvaan Hindi songs on a vintage 3D radio, right from your Chrome toolbar.",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "offscreen"
+  ],
   "icons": {
     "16": "logo.png",
     "32": "logo.png",
